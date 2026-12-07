@@ -56,7 +56,7 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 - v2 (2026-12-07): publicado en https://rbelmes.github.io/ (v1); v2 añade ES/EN y modo oscuro.
 - v1 (2026-12-07): sitio completo con datos de los CV de Rama. Proyectos: Hive (demo + código) y Treasury & Receivables Dashboard (en curso, solo código).
 - Datos públicos (decidido por Rama 2026-12-07): email, LinkedIn y GitHub. Teléfono NO.
-- CVs descargables en `assets/cv/` (ES y EN): copias de los PDF de Rama con la línea de contacto reescrita sin teléfono y con el enlace al portfolio (PyMuPDF: redacción real + texto en Carlito, enlaces rehechos). Si Rama exporta un CV nuevo, repetir el proceso o exportarlo ya sin teléfono.
+- CVs descargables en `assets/cv/` (ES y EN), versión sin teléfono generada con `cv-fuente/build_cv.py` (HTML → PDF con Chromium, fuente Carlito, 1 página A4). Las versiones con teléfono (`PRIVADO-*`) están en /mnt/project-files/portfolio/cv-privado/ y NO se suben.
 - Auditoría v2: ES/EN sin textos sin traducir, CV cambia con el idioma, idioma y tema persisten tras recargar, `?lang=` manda, navegador en-GB + sistema oscuro abre en inglés y oscuro, sin scroll horizontal a 390 px, contraste AA en ambos temas, sin errores de consola.
 - Auditoría v1 (Playwright, 1366 px y 390 px): sin errores de consola; sin scroll horizontal a 390 px; foco vuelve al botón al cerrar el diálogo (Esc o fondo); filtro y contacto probados con 3 proyectos y perfil completo; `javascript:` en enlaces bloqueado; HTML en el nombre se muestra como texto.
 
@@ -66,6 +66,8 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 - Si cambia el titular: actualizar también `meta.title` en `js/i18n.js` y `<title>`, `description` y `og:*` en `index.html` (la vista previa al compartir es siempre en español).
 
 ## Changelog
+- v2.5 · 2026-12-07 · CV: el enlace al portfolio solo en la cabecera (quitado del título de Proyectos por estar repetido).
+- v2.4 · 2026-12-07 · CVs rehechos desde HTML (mismo estilo) con sección Proyectos nueva: enlace al portfolio, Hive (demo) y Treasury (en curso). Fuente fuera del repo: /mnt/project-files/portfolio/cv-fuente/ (`python3 build_cv.py <out> photo.png "<teléfono>"` + `node print.mjs <out>`); genera versión web (sin teléfono) y PRIVADO (con teléfono, nunca al repo).
 - v2.3 · 2026-12-07 · LinkedIn nuevo (https://www.linkedin.com/in/rbelmes/) en la web y en los dos CV (regenerados desde los originales con `/mnt/project-files/portfolio/scripts/cv-sin-telefono.py` (PyMuPDF, fuera del repo): línea de contacto sin teléfono). Assets `?v=2.3`.
 - v2.2 · 2026-12-07 · Nueva og-image (miniatura del portfolio 1200×627) y og:image:width/height/alt/locale. Miniaturas LinkedIn (portfolio y Hive) en /mnt/project-files/portfolio/miniaturas/ (fuente HTML incluida).
 - v2.1 · 2026-12-07 · Versionado de assets (`?v=2.1`) para evitar mezcla con JS/CSS en caché.
