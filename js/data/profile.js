@@ -52,7 +52,7 @@ window.PROFILE = {
     },
   ],
   email: "ramiroagustinbelmes@gmail.com", // public contact email ("" hides it)
-  linkedin: "https://www.linkedin.com/in/ramiro-b-b2653357/",
+  linkedin: "https://www.linkedin.com/in/rbelmes/",
   github: "https://github.com/rbelmes",
   // Downloadable CV per language (files in assets/cv/). A missing language hides the button.
   cv: {

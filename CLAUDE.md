@@ -34,12 +34,13 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 | `js/main.js` | Render, filtros, diálogo, selector de idioma, botón de tema, iconos SVG inline |
 | `js/data/*.js` | Datos editables |
 | `assets/projects/<id>/` | Capturas WebP (1280 px de ancho, calidad 80) |
-| `assets/og-image.jpg` | Vista previa al compartir (1200×630) |
+| `assets/og-image.jpg` | Vista previa al compartir (1200×627, = miniatura de LinkedIn del portfolio) |
 | `assets/cv/` | PDFs del CV (se listan en `profile.cvFiles`) |
 | `favicon.svg` | "R" sobre azul |
 | `.nojekyll` | Evita el procesado Jekyll de Pages |
 
 ## Convenciones
+- CACHÉ: GitHub Pages cachea CSS/JS ~10 min. Cada entrega que cambie CSS/JS sube el `?v=` de TODOS los `<link>`/`<script>` de `index.html` (actual: `?v=2.3`). Sin esto, el HTML nuevo se mezcla con JS viejo y los botones no responden (pasó en v2).
 - Interfaz ES/EN. Código, identificadores y comentarios en inglés (igual que Hive). Todo texto nuevo debe existir en los dos idiomas.
 - Paleta clara: blanco/gris + azul pizarra `#3b64c4`. Oscura: `#12161f` + azul `#82a6f7` con texto oscuro sobre el acento. Todos los pares texto/fondo ≥ 5:1 (AA).
 - Tipografía del sistema (`system-ui`).
@@ -65,5 +66,8 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 - Si cambia el titular: actualizar también `meta.title` en `js/i18n.js` y `<title>`, `description` y `og:*` en `index.html` (la vista previa al compartir es siempre en español).
 
 ## Changelog
+- v2.3 · 2026-12-07 · LinkedIn nuevo (https://www.linkedin.com/in/rbelmes/) en la web y en los dos CV (regenerados desde los originales con `/mnt/project-files/portfolio/scripts/cv-sin-telefono.py` (PyMuPDF, fuera del repo): línea de contacto sin teléfono). Assets `?v=2.3`.
+- v2.2 · 2026-12-07 · Nueva og-image (miniatura del portfolio 1200×627) y og:image:width/height/alt/locale. Miniaturas LinkedIn (portfolio y Hive) en /mnt/project-files/portfolio/miniaturas/ (fuente HTML incluida).
+- v2.1 · 2026-12-07 · Versionado de assets (`?v=2.1`) para evitar mezcla con JS/CSS en caché.
 - v2 · 2026-12-07 · Selector ES/EN (textos del Resume en inglés, CV según idioma, `?lang=`) y modo oscuro con botón (recuerda la elección).
 - v1 · 2026-12-07 · Primera versión con datos de los CV, 2 proyectos y CVs ES/EN sin teléfono.
