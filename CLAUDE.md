@@ -12,12 +12,16 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 
 ## Arquitectura
 - HTML/CSS/JS autónomo, sin librerías, sin CDN, sin fuentes externas, sin build. Rutas siempre relativas (nunca empezar por `/`).
-- Una sola página: cabecera fija, inicio (hero), Proyectos, Experiencia (+ Formación), Habilidades, Sobre mí, Contacto, pie. Detalle de proyecto en `<dialog>` nativo con galería.
+- Una sola página bilingüe (ES/EN) con modo claro/oscuro: cabecera fija (menú + selector ES|EN + botón de tema), inicio (hero), Proyectos, Experiencia (+ Formación), Habilidades, Sobre mí, Contacto, pie. Detalle de proyecto en `<dialog>` nativo con galería.
 - Contenido separado del código:
-  - `js/data/profile.js` → `window.PROFILE` (datos personales, `cvFiles: [{label, file}]`), `window.SKILLS`, `window.EXPERIENCE`, `window.EDUCATION`. Datos sacados de los CV ES/EN de Rama (dic. 2026).
+  - `js/i18n.js` → `window.I18N`: textos fijos de la interfaz (`UI.es` / `UI.en`, mismas claves), `t(key, vars)`, `tr(valor)` y el idioma actual.
+  - `js/data/profile.js` → `window.PROFILE` (datos personales, `cv: { es: {label, file}, en: {...} }`), `window.SKILLS`, `window.EXPERIENCE`, `window.EDUCATION`. Datos sacados de los CV ES/EN de Rama (dic. 2026).
+  - Textos traducibles en los datos: objeto `{ es, en }`; cadena simple = igual en ambos idiomas. `tr()` cae a `es` si falta `en`.
   - `js/data/projects.js` → `window.PROJECTS` (array; el orden es el de la página). Campos documentados en la cabecera del archivo.
   - `js/main.js` → renderiza todo. Solo `textContent`/atributos (nunca `innerHTML`); `safeHref()` acepta solo `https://`, `mailto:` y rutas relativas.
 - Campos personales vacíos (`""`) → marcador amarillo visible `[COMPLETAR: …]`; enlaces opcionales vacíos (CV, LinkedIn, email) → se ocultan. Nunca inventar datos personales.
+- Idioma: prioridad `?lang=es|en` en la URL (enlace para compartir) > elección guardada (`localStorage.lang`) > idioma del navegador (es/eu/ca/gl → español; resto → inglés). Al cambiar, se re-renderiza todo (también el diálogo abierto) y se actualiza `?lang=` con `history.replaceState`. HTML estático traducible con `data-i18n` / `data-i18n-aria`.
+- Tema: script inline en `<head>` pone `data-theme` en `<html>` antes de pintar (guardado en `localStorage.theme`, si no, `prefers-color-scheme`). Colores solo por variables CSS (`:root` y `:root[data-theme="dark"]`); no usar colores fijos en componentes.
 - Filtro por tecnología: aparece solo con 3+ proyectos (`FILTER_MIN_PROJECTS`). Con 1 proyecto la tarjeta se muestra ancha (imagen izquierda, texto derecha) vía `:has()`/`:only-child`.
 - Proyecto sin `cover` → bloque con la inicial. Campo opcional `status` → insignia (p. ej. "En curso").
 
@@ -25,8 +29,9 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 | Ruta | Contenido |
 | --- | --- |
 | `index.html` | Estructura y meta (SEO + Open Graph con URL absoluta `https://rbelmes.github.io/assets/og-image.jpg`) |
-| `css/styles.css` | Tokens (`:root`), componentes, responsive (≤640 px), impresión |
-| `js/main.js` | Render, filtros, diálogo, iconos SVG inline |
+| `css/styles.css` | Tokens claro/oscuro, componentes, responsive (≤640 px), impresión |
+| `js/i18n.js` | Textos de interfaz ES/EN y helpers de idioma |
+| `js/main.js` | Render, filtros, diálogo, selector de idioma, botón de tema, iconos SVG inline |
 | `js/data/*.js` | Datos editables |
 | `assets/projects/<id>/` | Capturas WebP (1280 px de ancho, calidad 80) |
 | `assets/og-image.jpg` | Vista previa al compartir (1200×630) |
@@ -35,27 +40,30 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 | `.nojekyll` | Evita el procesado Jekyll de Pages |
 
 ## Convenciones
-- Interfaz en español (es-ES). Código, identificadores y comentarios en inglés (igual que Hive).
-- Paleta: blanco/gris claro + acento azul pizarra `#3b64c4` (familia del `#5B8DEF` de Hive, oscurecido para contraste AA sobre blanco).
+- Interfaz ES/EN. Código, identificadores y comentarios en inglés (igual que Hive). Todo texto nuevo debe existir en los dos idiomas.
+- Paleta clara: blanco/gris + azul pizarra `#3b64c4`. Oscura: `#12161f` + azul `#82a6f7` con texto oscuro sobre el acento. Todos los pares texto/fondo ≥ 5:1 (AA).
 - Tipografía del sistema (`system-ui`).
 - Añadir un proyecto: copiar un bloque en `projects.js`, imágenes en `assets/projects/<id>/` en WebP ~1280 px.
 - Seguridad: el repo es público; nada de claves, tokens ni datos privados (DNI, dirección, teléfono) en ningún archivo.
 
 ## Decisiones
-- 2026-12-07: sitio de usuario en GitHub Pages (no Firebase Hosting) para tener la URL corta `rbelmes.github.io` junto a Hive. Subida con `gh auth login` (login web) en vez de tokens.
+- 2026-12-07: sitio de usuario en GitHub Pages (no Firebase Hosting) para tener la URL corta `rbelmes.github.io` junto a Hive. El login por dispositivo de `gh` falló en Cloud Shell: Rama creó el repo en la web y sube con token pedido por `read -s` desde `~/portfolio-repo` (ver guia-github.md). Nunca pedir el token en el chat.
 - Scripts clásicos con `defer` en vez de ES Modules: funciona también abierto como archivo.
 - Capturas de Hive recortadas/convertidas desde `hive/docs/screenshots/` del ZIP final (datos ficticios de Zubiko Consulting).
 
 ## Estado
+- v2 (2026-12-07): publicado en https://rbelmes.github.io/ (v1); v2 añade ES/EN y modo oscuro.
 - v1 (2026-12-07): sitio completo con datos de los CV de Rama. Proyectos: Hive (demo + código) y Treasury & Receivables Dashboard (en curso, solo código).
 - Datos públicos (decidido por Rama 2026-12-07): email, LinkedIn y GitHub. Teléfono NO.
 - CVs descargables en `assets/cv/` (ES y EN): copias de los PDF de Rama con la línea de contacto reescrita sin teléfono y con el enlace al portfolio (PyMuPDF: redacción real + texto en Carlito, enlaces rehechos). Si Rama exporta un CV nuevo, repetir el proceso o exportarlo ya sin teléfono.
+- Auditoría v2: ES/EN sin textos sin traducir, CV cambia con el idioma, idioma y tema persisten tras recargar, `?lang=` manda, navegador en-GB + sistema oscuro abre en inglés y oscuro, sin scroll horizontal a 390 px, contraste AA en ambos temas, sin errores de consola.
 - Auditoría v1 (Playwright, 1366 px y 390 px): sin errores de consola; sin scroll horizontal a 390 px; foco vuelve al botón al cerrar el diálogo (Esc o fondo); filtro y contacto probados con 3 proyectos y perfil completo; `javascript:` en enlaces bloqueado; HTML en el nombre se muestra como texto.
 
 ## Pendientes
 - Treasury & Receivables Dashboard (repo público, confirmado): añadir captura y demo cuando exista.
-- Opcional: versión en inglés, dominio propio, nuevos proyectos.
-- Si cambia el titular: actualizar también `<title>`, `description` y `og:*` en `index.html`.
+- Opcional: capturas en inglés de Hive, dominio propio, nuevos proyectos.
+- Si cambia el titular: actualizar también `meta.title` en `js/i18n.js` y `<title>`, `description` y `og:*` en `index.html` (la vista previa al compartir es siempre en español).
 
 ## Changelog
+- v2 · 2026-12-07 · Selector ES/EN (textos del Resume en inglés, CV según idioma, `?lang=`) y modo oscuro con botón (recuerda la elección).
 - v1 · 2026-12-07 · Primera versión con datos de los CV, 2 proyectos y CVs ES/EN sin teléfono.
