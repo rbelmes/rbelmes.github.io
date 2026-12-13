@@ -10,12 +10,90 @@
 //   description 2-3 sentences for the card
 //   problem     (optional) the problem it solves, shown in the detail view
 //   highlights  bullet points for the detail view
-//   tags        technologies (they also feed the filter, shown once there are 3+ projects)
-//   cover       card image (16:10 or similar), alt text in coverAlt; "" shows the initial
-//   gallery     (optional) [{ src, alt }] screenshots for the detail view
+//   areas       (optional) kind of work, e.g. [{ es: "BI y dashboards", en: "BI & dashboards" }]. When any project
+//               has areas, the filter (shown once there are 3+ projects) uses areas; otherwise it uses tags.
+//               Write each area exactly the same in every project (the Spanish text is the key).
+//   tags        technologies shown on the card
+//   cover       card image (16:10 or similar), alt text in coverAlt; "" shows the initial.
+//               Can also be { es, en } to show a screenshot in each language.
+//   gallery     (optional) [{ src, alt }] screenshots for the detail view (src can be { es, en } too)
 //   links       { demo, code } full URLs; leave "" to hide a button
 //   note        (optional) small print, e.g. "Datos ficticios"
 window.PROJECTS = [
+  {
+    id: "valtria",
+    title: "Valtria Capital",
+    tagline: { es: "Tablero gerencial para una gestora de inversiones", en: "Management dashboard for an investment firm" },
+    description: {
+      es:
+        "Sustituye un reporte mensual en PDF por un tablero navegable: comisiones, productores, cuentas, AUM, ROA, " +
+        "activos y resultados en 11 solapas, con recomendaciones automáticas. Google Apps Script, ECharts y datos ficticios.",
+      en:
+        "Replaces a static monthly PDF report with an interactive dashboard: commissions, advisors, accounts, AUM, ROA, " +
+        "assets and P&L across 11 tabs, plus automated recommendations. Google Apps Script, ECharts and fictitious data.",
+    },
+    problem: {
+      es:
+        "La gerencia recibía cada mes un PDF estático y tenía que pedir aparte cualquier dato extra. Ahora consulta un tablero " +
+        "que lee una hoja de Google cargada por partes: se actualiza solo, sin reexportar, y señala qué mirar y qué hacer.",
+      en:
+        "Management used to get a static PDF every month and had to ask separately for anything else. Now they use a dashboard " +
+        "that reads a Google Sheet loaded month by month: it updates by itself, with no re-exporting, and flags what to look at and what to do.",
+    },
+    highlights: [
+      {
+        es: "11 solapas: comisiones y su comparación, productores, cuentas, AUM, ROA y su comparación, activos, resultado mensual, detalle YTD y recomendaciones.",
+        en: "11 tabs: commissions and comparison, advisors, accounts, AUM, ROA and comparison, assets, monthly P&L, YTD detail and recommendations.",
+      },
+      {
+        es: "Recomendaciones automáticas con reglas propias: semáforo de 8 KPI, alertas con acción sugerida, rendimiento por productor, concentración del AUM y oportunidades.",
+        en: "Rule-based recommendations: an 8-KPI traffic light, alerts with a suggested action, advisor performance, AUM concentration and opportunities.",
+      },
+      {
+        es: "Reglas de negocio reales de una gestora (ROA bruta y neta, períodos comisionados, costes de bancos) verificadas a mano en Python contra los datos.",
+        en: "Real investment-firm business rules (gross and net ROA, commission periods, bank costs), checked by hand in Python against the raw data.",
+      },
+      {
+        es: "Rápido: caché y precálculo programado; cambiar de solapa es instantáneo. Control de calidad de datos para detectar errores de carga.",
+        en: "Fast: caching and scheduled pre-computation make switching tabs instant. A data-quality page catches loading errors.",
+      },
+      {
+        es: "Reporte PDF de 12 páginas, impresión por pantalla y selector ES/EN con números y fechas en cada formato.",
+        en: "12-page PDF report, per-page printing and an ES/EN switch with numbers and dates in each format.",
+      },
+      {
+        es: "La demo en GitHub Pages ejecuta el mismo backend de Apps Script con un simulador, sin duplicar reglas.",
+        en: "The GitHub Pages demo runs the same Apps Script backend through a small simulator, with no duplicated rules.",
+      },
+    ],
+    areas: [{ es: "BI y dashboards", en: "BI & dashboards" }, { es: "Apps internas", en: "Internal apps" }, { es: "Automatización", en: "Automation" }],
+    tags: ["Google Apps Script", "JavaScript", "ECharts", "Python", "i18n"],
+    cover: { es: "assets/projects/valtria/recomendaciones.webp", en: "assets/projects/valtria/recomendaciones-en.webp" },
+    coverAlt: {
+      es: "Solapa Recomendaciones de Valtria: semáforo de KPI, alertas, rendimiento de productores y oportunidades",
+      en: "Valtria Recommendations tab: KPI traffic light, alerts, advisor performance and opportunities",
+    },
+    gallery: [
+      {
+        src: { es: "assets/projects/valtria/portada.webp", en: "assets/projects/valtria/portada-en.webp" },
+        alt: { es: "Portada de entrada con video y botón Entrar", en: "Landing screen with video and Enter button" },
+      },
+      {
+        src: { es: "assets/projects/valtria/recomendaciones.webp", en: "assets/projects/valtria/recomendaciones-en.webp" },
+        alt: { es: "Recomendaciones: semáforo de 8 KPI, alertas y oportunidades", en: "Recommendations: 8-KPI traffic light, alerts and opportunities" },
+      },
+      { src: "assets/projects/valtria/comisiones.webp", alt: { es: "Comisiones brutas por productor y banco", en: "Gross commissions by advisor and bank" } },
+      { src: "assets/projects/valtria/productores.webp", alt: { es: "Productores: detalle, ranking por AUM y por ganancia", en: "Advisors: detail table and rankings by AUM and profit" } },
+    ],
+    links: {
+      demo: "https://rbelmes.github.io/valtria-dashboard/",
+      code: "https://github.com/rbelmes/valtria-dashboard",
+    },
+    note: {
+      es: "Proyecto de portfolio con datos y marca ficticios. Pulsa Entrar: no hace falta contraseña. La demo tiene selector ES/EN.",
+      en: "Portfolio project with fictitious data and brand. Click Entrar (Enter): no password needed. The demo has an ES/EN switch.",
+    },
+  },
   {
     id: "hive",
     title: "Hive",
@@ -64,6 +142,7 @@ window.PROJECTS = [
         en: "Bilingual ES/EN, responsive, no build step; business-rule tests with Node.",
       },
     ],
+    areas: [{ es: "Apps internas", en: "Internal apps" }],
     tags: ["JavaScript", "HTML", "CSS", "Chart.js", "jsPDF", "i18n"],
     cover: "assets/projects/hive/cover.webp",
     coverAlt: {
@@ -114,6 +193,7 @@ window.PROJECTS = [
       { es: "Antigüedad de facturas (aging), DSO y flujo de caja diario.", en: "Invoice aging, DSO and daily cash flow." },
       { es: "Modelo estrella en Power BI con medidas DAX.", en: "Power BI star schema with DAX measures." },
     ],
+    areas: [{ es: "BI y dashboards", en: "BI & dashboards" }],
     tags: ["Power BI", "DAX", "SQL", "SQLite"],
     cover: "",
     coverAlt: "",

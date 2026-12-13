@@ -1,6 +1,6 @@
 # Portfolio
 
-Página personal que reúne mis proyectos de portfolio en un solo enlace: **https://rbelmes.github.io/**
+Página personal que reúne mis proyectos de portfolio en un solo enlace: **https://rbelmes.github.io/** (español e inglés, modo claro y oscuro).
 
 Sitio estático hecho a mano con HTML, CSS y JavaScript, sin librerías ni paso de compilación, publicado con GitHub Pages.
 
@@ -8,7 +8,9 @@ Sitio estático hecho a mano con HTML, CSS y JavaScript, sin librerías ni paso 
 
 | Proyecto | Qué es | Demo | Código |
 | --- | --- | --- | --- |
+| Valtria Capital | Tablero gerencial para una gestora de inversiones (Apps Script + ECharts) con datos ficticios | [Demo](https://rbelmes.github.io/valtria-dashboard/) | [Repo](https://github.com/rbelmes/valtria-dashboard) |
 | Hive | Plataforma de gestión de personas (RRHH) con datos ficticios | [Demo](https://rbelmes.github.io/hiveportfolio/) | [Repo](https://github.com/rbelmes/hiveportfolio) |
+| Treasury & Receivables Dashboard (en curso) | BI de tesorería y cobros con SQL y Power BI | — | [Repo](https://github.com/rbelmes/treasury-receivables-dashboard) |
 
 ## Probarlo en local
 

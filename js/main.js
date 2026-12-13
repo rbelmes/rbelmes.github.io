@@ -241,8 +241,8 @@
   }
 
   function projectCard(project) {
-    const cover = safeHref(project.cover);
-    return el("article", { class: "project-card", "data-tags": (project.tags || []).join("|") }, [
+    const cover = safeHref(tr(project.cover));
+    return el("article", { class: "project-card", "data-filter": filterKeys(project).join("|") }, [
       cover
         ? el("button", { type: "button", class: "project-cover", onclick: (e) => openProject(project, e.currentTarget), "aria-label": t("projects.detailsAria", { title: project.title }) },
             el("img", { src: cover, alt: tr(project.coverAlt), loading: "lazy", width: "1280", height: "800" }))
@@ -259,6 +259,17 @@
 
   let activeTag = "";
 
+  // Filter by "areas" (kind of work) when the data has them, else by technology tags.
+  const useAreas = projects.some((p) => (p.areas || []).length);
+  function filterKeys(project) {
+    return useAreas ? (project.areas || []).map((a) => (typeof a === "string" ? a : a.es)) : project.tags || [];
+  }
+  function filterLabel(key) {
+    if (!useAreas) return key;
+    for (const p of projects) for (const a of p.areas || []) if ((typeof a === "string" ? a : a.es) === key) return tr(a);
+    return key;
+  }
+
   function renderProjects() {
     const grid = byId("project-grid");
     grid.textContent = "";
@@ -274,7 +285,7 @@
     activeTag = tag;
     document.querySelectorAll(".filter-chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tag === tag)));
     document.querySelectorAll(".project-card").forEach((card) => {
-      card.hidden = tag !== "" && !card.dataset.tags.split("|").includes(tag);
+      card.hidden = tag !== "" && !card.dataset.filter.split("|").includes(tag);
     });
   }
 
@@ -282,9 +293,12 @@
     const box = byId("project-filters");
     box.textContent = "";
     if (projects.length < FILTER_MIN_PROJECTS) return;
-    const tags = [...new Set(projects.flatMap((p) => p.tags || []))].sort((a, b) => a.localeCompare(b, "es"));
+    // Areas keep the order in which they first appear; tags are sorted alphabetically.
+    const keys = [...new Set(projects.flatMap(filterKeys))];
+    if (!useAreas) keys.sort((a, b) => a.localeCompare(b, "es"));
+    const tags = keys;
     ["", ...tags].forEach((tag) => {
-      box.append(el("button", { type: "button", class: "filter-chip", "data-tag": tag, onclick: () => applyFilter(tag) }, tag || t("projects.all")));
+      box.append(el("button", { type: "button", class: "filter-chip", "data-tag": tag, onclick: () => applyFilter(tag) }, tag ? filterLabel(tag) : t("projects.all")));
     });
     box.hidden = false;
     applyFilter(tags.includes(activeTag) ? activeTag : "");
@@ -299,10 +313,10 @@
 
   function fillDialog(project) {
     dialogContent.textContent = "";
-    const gallery = (project.gallery || []).filter((g) => safeHref(g.src));
+    const gallery = (project.gallery || []).filter((g) => safeHref(tr(g.src)));
     let galleryNode = null;
     if (gallery.length) {
-      const main = el("img", { class: "gallery-main", src: gallery[0].src, alt: tr(gallery[0].alt) });
+      const main = el("img", { class: "gallery-main", src: tr(gallery[0].src), alt: tr(gallery[0].alt) });
       const caption = el("figcaption", { text: tr(gallery[0].alt) });
       const thumbs = el("div", { class: "gallery-thumbs", role: "group", "aria-label": t("projects.shots") });
       gallery.forEach((g, i) => {
@@ -313,13 +327,13 @@
             "aria-label": t("projects.shot", { n: i + 1, alt: tr(g.alt) }),
             "aria-current": i === 0 ? "true" : null,
             onclick: (e) => {
-              main.src = g.src;
+              main.src = tr(g.src);
               main.alt = tr(g.alt);
               caption.textContent = tr(g.alt);
               thumbs.querySelectorAll(".thumb").forEach((b) => b.removeAttribute("aria-current"));
               e.currentTarget.setAttribute("aria-current", "true");
             },
-          }, el("img", { src: g.src, alt: "", loading: "lazy" }))
+          }, el("img", { src: tr(g.src), alt: "", loading: "lazy" }))
         );
       });
       galleryNode = el("figure", { class: "gallery" }, [main, caption, gallery.length > 1 ? thumbs : null]);

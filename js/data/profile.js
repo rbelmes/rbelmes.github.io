@@ -18,13 +18,13 @@ window.PROFILE = {
   },
   summary: {
     es:
-      "Lidero un equipo financiero de back office, trading y compliance en servicios financieros. Construyo el reporting " +
-      "de gestión con Power BI y Excel y automatizo procesos manuales con Google Apps Script e IA, incluida una app " +
-      "interna de autogestión de RRHH.",
+      "Lidero un equipo financiero de back office, trading y compliance en servicios financieros. Creo herramientas que " +
+      "convierten datos operativos en decisiones: tableros de gestión, apps web internas y flujos automatizados con " +
+      "Google Apps Script, JavaScript, SQL, Power BI, Excel e IA.",
     en:
-      "I lead a finance team across back office, trading and compliance in financial services. I build the management " +
-      "reporting in Power BI and Excel and automate manual processes with Google Apps Script and AI, including an " +
-      "internal HR self-service app.",
+      "I lead a finance team across back office, trading and compliance in financial services. I build tools that turn " +
+      "operational data into decisions: management dashboards, internal web apps and automated workflows using " +
+      "Google Apps Script, JavaScript, SQL, Power BI, Excel and AI.",
   },
   // "Sobre mí / About me": one entry per paragraph. Empty list = visible [COMPLETAR] marker.
   about: [
@@ -93,7 +93,7 @@ window.SKILLS = [
   },
   {
     group: { es: "Apps internas", en: "Internal apps" },
-    items: [{ es: "HTML, CSS y JavaScript", en: "HTML, CSS & JavaScript" }, "Firebase Hosting", "Chart.js", { es: "Git y GitHub", en: "Git & GitHub" }],
+    items: [{ es: "HTML, CSS y JavaScript", en: "HTML, CSS & JavaScript" }, "ECharts", "Chart.js", "Firebase Hosting", { es: "Git y GitHub", en: "Git & GitHub" }],
   },
   {
     group: { es: "Idiomas", en: "Languages" },

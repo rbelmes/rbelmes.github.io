@@ -22,8 +22,9 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 - Campos personales vacíos (`""`) → marcador amarillo visible `[COMPLETAR: …]`; enlaces opcionales vacíos (CV, LinkedIn, email) → se ocultan. Nunca inventar datos personales.
 - Idioma: prioridad `?lang=es|en` en la URL (enlace para compartir) > elección guardada (`localStorage.lang`) > idioma del navegador (es/eu/ca/gl → español; resto → inglés). Al cambiar, se re-renderiza todo (también el diálogo abierto) y se actualiza `?lang=` con `history.replaceState`. HTML estático traducible con `data-i18n` / `data-i18n-aria`.
 - Tema: script inline en `<head>` pone `data-theme` en `<html>` antes de pintar (guardado en `localStorage.theme`, si no, `prefers-color-scheme`). Colores solo por variables CSS (`:root` y `:root[data-theme="dark"]`); no usar colores fijos en componentes.
-- Filtro por tecnología: aparece solo con 3+ proyectos (`FILTER_MIN_PROJECTS`). Con 1 proyecto la tarjeta se muestra ancha (imagen izquierda, texto derecha) vía `:has()`/`:only-child`.
-- Proyecto sin `cover` → bloque con la inicial. Campo opcional `status` → insignia (p. ej. "En curso").
+- `FILTER_MIN_PROJECTS` = 3. Con 1 proyecto la tarjeta se muestra ancha (imagen izquierda, texto derecha) vía `:has()`/`:only-child`.
+- Proyecto sin `cover` → bloque bajo (16:5) con la inicial. Campo opcional `status` → insignia (p. ej. "En curso"). `cover` y `gallery[].src` aceptan `{ es, en }` (captura por idioma).
+- Filtro: aparece con 3+ proyectos. Si algún proyecto tiene `areas` ({es,en}, la clave es el texto en español) filtra por áreas (BI y dashboards / Apps internas / Automatización); si no, por tags.
 
 ### Estructura
 | Ruta | Contenido |
@@ -40,7 +41,7 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 | `.nojekyll` | Evita el procesado Jekyll de Pages |
 
 ## Convenciones
-- CACHÉ: GitHub Pages cachea CSS/JS ~10 min. Cada entrega que cambie CSS/JS sube el `?v=` de TODOS los `<link>`/`<script>` de `index.html` (actual: `?v=2.3`). Sin esto, el HTML nuevo se mezcla con JS viejo y los botones no responden (pasó en v2).
+- CACHÉ: GitHub Pages cachea CSS/JS ~10 min. Cada entrega que cambie CSS/JS sube el `?v=` de TODOS los `<link>`/`<script>` de `index.html` (actual: `?v=2.6`). Sin esto, el HTML nuevo se mezcla con JS viejo y los botones no responden (pasó en v2).
 - Interfaz ES/EN. Código, identificadores y comentarios en inglés (igual que Hive). Todo texto nuevo debe existir en los dos idiomas.
 - Paleta clara: blanco/gris + azul pizarra `#3b64c4`. Oscura: `#12161f` + azul `#82a6f7` con texto oscuro sobre el acento. Todos los pares texto/fondo ≥ 5:1 (AA).
 - Tipografía del sistema (`system-ui`).
@@ -53,6 +54,7 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 - Capturas de Hive recortadas/convertidas desde `hive/docs/screenshots/` del ZIP final (datos ficticios de Zubiko Consulting).
 
 ## Estado
+- 2026-12-13: proyectos Valtria Capital, Hive y Treasury (en curso). Publicado hasta v2.5; v2.6 pendiente de subir.
 - v2 (2026-12-07): publicado en https://rbelmes.github.io/ (v1); v2 añade ES/EN y modo oscuro.
 - v1 (2026-12-07): sitio completo con datos de los CV de Rama. Proyectos: Hive (demo + código) y Treasury & Receivables Dashboard (en curso, solo código).
 - Datos públicos (decidido por Rama 2026-12-07): email, LinkedIn y GitHub. Teléfono NO.
@@ -66,6 +68,7 @@ También funciona con doble clic en `index.html` (scripts clásicos, sin módulo
 - Si cambia el titular: actualizar también `meta.title` en `js/i18n.js` y `<title>`, `description` y `og:*` en `index.html` (la vista previa al compartir es siempre en español).
 
 ## Changelog
+- v2.6 · 2026-12-13 · Proyecto Valtria Capital (primero; capturas ES/EN en assets/projects/valtria/), filtro por áreas, resumen y meta description alineados con la descripción de LinkedIn de Rama, ECharts en habilidades. CV: Valtria en Proyectos (descripciones de 1 línea para seguir en 1 página; márgenes 27/14 pt). Assets `?v=2.6`.
 - v2.5 · 2026-12-07 · CV: el enlace al portfolio solo en la cabecera (quitado del título de Proyectos por estar repetido).
 - v2.4 · 2026-12-07 · CVs rehechos desde HTML (mismo estilo) con sección Proyectos nueva: enlace al portfolio, Hive (demo) y Treasury (en curso). Fuente fuera del repo: /mnt/project-files/portfolio/cv-fuente/ (`python3 build_cv.py <out> photo.png "<teléfono>"` + `node print.mjs <out>`); genera versión web (sin teléfono) y PRIVADO (con teléfono, nunca al repo).
 - v2.3 · 2026-12-07 · LinkedIn nuevo (https://www.linkedin.com/in/rbelmes/) en la web y en los dos CV (regenerados desde los originales con `/mnt/project-files/portfolio/scripts/cv-sin-telefono.py` (PyMuPDF, fuera del repo): línea de contacto sin teléfono). Assets `?v=2.3`.

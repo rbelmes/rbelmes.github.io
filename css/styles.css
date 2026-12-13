@@ -194,7 +194,7 @@ p { margin: 0 0 1em; }
   aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--border);
 }
 .project-cover-empty {
-  display: grid; place-items: center; cursor: default;
+  display: grid; place-items: center; cursor: default; aspect-ratio: 16 / 5;
   background: var(--cover-empty); color: var(--accent);
   font-size: 4rem; font-weight: 700;
 }
